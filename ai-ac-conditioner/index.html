@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClimaAI - Smart AC Control</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">❄</div>
+
+            <div>
+                <h2>ClimaAI</h2>
+                <span>Smart Climate</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="#" class="nav-item active">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>❄</span>
+                My AC
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>◷</span>
+                Schedule
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>▥</span>
+                Energy
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="connection">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>AC Connected</strong>
+                    <small>Living Room</small>
+                </div>
+            </div>
+
+            <div class="user">
+                <div class="avatar">V</div>
+
+                <div>
+                    <strong>Vikram</strong>
+                    <small>Home</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+                <p class="greeting">Good afternoon 👋</p>
+                <h1>Smart Climate Control</h1>
+            </div>
+
+            <div class="header-actions">
+
+                <button class="icon-button">
+                    🔔
+                </button>
+
+                <button class="profile-button">
+                    <span class="avatar small">V</span>
+                    <span>Vikram</span>
+                    <span>⌄</span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- AI PROMPT -->
+
+            <div class="card prompt-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="eyebrow">AI ASSISTANT</span>
+                        <h2>Control your AC naturally</h2>
+                        <p>
+                            Tell ClimaAI what you want and we'll configure
+                            your air conditioner.
+                        </p>
+                    </div>
+
+                    <div class="ai-icon">
+                        ✦
+                    </div>
+
+                </div>
+
+
+                <div class="prompt-box">
+
+                    <textarea
+                        id="promptInput"
+                        placeholder="Try: Make the room cool and comfortable for studying..."
+                    ></textarea>
+
+                    <div class="prompt-footer">
+
+                        <div class="suggestions">
+
+                            <button
+                                class="suggestion"
+                                data-prompt="Make the room comfortable for studying"
+                            >
+                                📚 Study mode
+                            </button>
+
+                            <button
+                                class="suggestion"
+                                data-prompt="Cool the room quickly"
+                            >
+                                ❄ Quick cool
+                            </button>
+
+                            <button
+                                class="suggestion"
+                                data-prompt="Save energy while keeping the room comfortable"
+                            >
+                                🌱 Save energy
+                            </button>
+
+                        </div>
+
+                        <button
+                            class="send-button"
+                            id="sendPrompt"
+                        >
+                            <span>Send</span>
+                            ➤
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="ai-response"
+                    id="aiResponse"
+                >
+
+                    <div class="response-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <strong>AI suggestion</strong>
+
+                        <p id="responseText">
+                            Tell me how you'd like your room to feel.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= AC STATUS ================= -->
+
+            <div class="card ac-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="eyebrow">LIVING ROOM</span>
+                        <h2>Air Conditioner</h2>
+                    </div>
+
+                    <div
+                        class="power-button"
+                        id="powerButton"
+                    >
+                        ⏻
+                    </div>
+
+                </div>
+
+
+                <div class="temperature-section">
+
+                    <div class="temperature-ring">
+
+                        <div>
+
+                            <span id="currentTemp">
+                                24°
+                            </span>
+
+                            <small>
+                                Celsius
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="temperature-info">
+
+                        <span class="cooling-status">
+                            <span class="status-dot"></span>
+                            <span id="acStatus">
+                                Cooling
+                            </span>
+                        </span>
+
+                        <p>
+                            Room temperature
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="controls">
+
+                    <div class="control">
+
+                        <div class="control-label">
+                            <span>Temperature</span>
+                            <strong id="targetTemp">
+                                24°C
+                            </strong>
+                        </div>
+
+                        <div class="temp-controls">
+
+                            <button id="decreaseTemp">
+                                −
+                            </button>
+
+                            <div class="temp-bar">
+                                <div
+                                    class="temp-progress"
+                                    id="tempProgress"
+                                ></div>
+                            </div>
+
+                            <button id="increaseTemp">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="control">
+
+                        <div class="control-label">
+                            <span>Mode</span>
+                            <strong id="modeText">
+                                Cool
+                            </strong>
+                        </div>
+
+                        <div class="mode-buttons">
+
+                            <button
+                                class="mode active"
+                                data-mode="Cool"
+                            >
+                                ❄ Cool
+                            </button>
+
+                            <button
+                                class="mode"
+                                data-mode="Dry"
+                            >
+                                ◌ Dry
+                            </button>
+
+                            <button
+                                class="mode"
+                                data-mode="Fan"
+                            >
+                                ≋ Fan
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="control">
+
+                        <div class="control-label">
+                            <span>Fan Speed</span>
+                            <strong id="fanText">
+                                Medium
+                            </strong>
+                        </div>
+
+                        <div class="fan-buttons">
+
+                            <button
+                                class="fan"
+                                data-speed="Low"
+                            >
+                                Low
+                            </button>
+
+                            <button
+                                class="fan active"
+                                data-speed="Medium"
+                            >
+                                Medium
+                            </button>
+
+                            <button
+                                class="fan"
+                                data-speed="High"
+                            >
+                                High
+                            </button>
+
+                            <button
+                                class="fan"
+                                data-speed="Auto"
+                            >
+                                Auto
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ENERGY ================= -->
+
+            <div class="card energy-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="eyebrow">TODAY</span>
+                        <h2>Energy Usage</h2>
+                    </div>
+
+                    <span class="energy-badge">
+                        ↓ 12%
+                    </span>
+
+                </div>
+
+
+                <div class="energy-main">
+
+                    <div>
+
+                        <span class="energy-number">
+                            4.8
+                        </span>
+
+                        <span class="energy-unit">
+                            kWh
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Compared with yesterday
+                    </p>
+
+                </div>
+
+
+                <div class="chart">
+
+                    <div class="chart-bars">
+
+                        <span style="height: 35%"></span>
+                        <span style="height: 48%"></span>
+                        <span style="height: 42%"></span>
+                        <span style="height: 70%"></span>
+                        <span style="height: 58%"></span>
+                        <span style="height: 82%"></span>
+                        <span style="height: 64%"></span>
+                        <span style="height: 90%"></span>
+                        <span style="height: 72%"></span>
+                        <span style="height: 55%"></span>
+                        <span style="height: 68%"></span>
+                        <span style="height: 45%"></span>
+
+                    </div>
+
+                    <div class="chart-labels">
+
+                        <span>8AM</span>
+                        <span>12PM</span>
+                        <span>4PM</span>
+                        <span>8PM</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= SCHEDULE ================= -->
+
+            <div class="card schedule-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="eyebrow">AUTOMATION</span>
+                        <h2>Today's Schedule</h2>
+                    </div>
+
+                    <button class="add-button">
+                        +
+                    </button>
+
+                </div>
+
+
+                <div class="schedule-list">
+
+                    <div class="schedule-item">
+
+                        <div class="schedule-icon">
+                            ☀
+                        </div>
+
+                        <div class="schedule-info">
+                            <strong>Morning Cool</strong>
+                            <span>08:00 AM · 24°C</span>
+                        </div>
+
+                        <label class="switch">
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+                            <span></span>
+                        </label>
+
+                    </div>
+
+
+                    <div class="schedule-item">
+
+                        <div class="schedule-icon">
+                            📚
+                        </div>
+
+                        <div class="schedule-info">
+                            <strong>Study Mode</strong>
+                            <span>02:00 PM · 23°C</span>
+                        </div>
+
+                        <label class="switch">
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+                            <span></span>
+                        </label>
+
+                    </div>
+
+
+                    <div class="schedule-item">
+
+                        <div class="schedule-icon">
+                            🌙
+                        </div>
+
+                        <div class="schedule-info">
+                            <strong>Sleep Mode</strong>
+                            <span>11:00 PM · 26°C</span>
+                        </div>
+
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span></span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast"
+>
+    <span>✓</span>
+    <p>AC settings updated</p>
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
